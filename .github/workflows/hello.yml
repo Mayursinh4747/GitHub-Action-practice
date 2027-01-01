@@ -14,3 +14,6 @@ jobs:
 
       - name: read notes
         run: cat notes.txt
+
+      - name: check notes
+        run: grep "DevOps" notes.txt
