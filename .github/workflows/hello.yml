@@ -1,13 +1,16 @@
 name: Hello workflow
 
-on: push
+on: [push, workflow_dispatch]
 
 jobs:
   greet:
     runs-on: ubuntu-latest
     steps:
-      - name: say hello
-        run: echo "Hello, DevOps. I am Mayursinh Dabhi"
+      - name: get my code
+        uses: actions/checkout@v7
 
-      - name: show system details
-        run: uname -a
+      - name: list files
+        run: ls -la
+
+      - name: read notes
+        run: cat notes.txt
